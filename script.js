@@ -1981,6 +1981,79 @@ function initGameBindings() {
       if (action) {
         e.preventDefault();
         handleAction(action);
+
+/**
+ * ENLACE DE EVENTOS DIRECTO + DELEGADO + ATAJOS DE TECLADO
+ */
+let eventsBound = false;
+
+function handleAction(action) {
+  switch (action) {
+    case 'toggle-sound':
+      SoundFX.toggle();
+      updateSoundButtonsUI();
+      break;
+    case 'start-classic':
+      startNewGame('classic');
+      break;
+    case 'start-timed':
+      startNewGame('timed');
+      break;
+    case 'start-round':
+      startShufflePhase();
+      break;
+    case 'cancel-tracker':
+      cancelTrackerTargeting();
+      break;
+    case 'open-shop':
+      openShop();
+      break;
+    case 'close-shop':
+      closeShop();
+      break;
+    case 'shop-tab-items':
+      setShopTab('items');
+      break;
+    case 'shop-tab-upgrades':
+      setShopTab('upgrades');
+      break;
+    case 'cancel-lethal':
+      state.pendingLethalPurchase = null;
+      hideEl(document.getElementById('modal-lethal-warning'));
+      break;
+    case 'confirm-lethal': {
+      const pending = state.pendingLethalPurchase;
+      state.pendingLethalPurchase = null;
+      hideEl(document.getElementById('modal-lethal-warning'));
+      if (pending) executePurchase(pending.kind, pending.id);
+      break;
+    }
+    case 'quit-menu':
+      invalidateActiveOperations();
+      clearAllToasts();
+      state.phase = 'idle';
+      showScreen('menu');
+      break;
+    case 'retry-same':
+      startNewGame(state.mode);
+      break;
+  }
+}
+
+function initGameBindings() {
+  if (eventsBound) return;
+  eventsBound = true;
+
+  updateSoundButtonsUI();
+  renderRecordsMenu();
+
+  document.addEventListener('click', (e) => {
+    const actionTarget = e.target.closest('[data-action]');
+    if (actionTarget) {
+      const action = actionTarget.getAttribute('data-action');
+      if (action) {
+        e.preventDefault();
+        handleAction(action);
         return;
       }
     }
@@ -2049,6 +2122,12 @@ function initGameBindings() {
       }
     }
   });
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', initGameBindings);
+} else {
+  initGameBindings();
 }
 
 if (document.readyState === 'loading') {
