@@ -1,4 +1,4 @@
-# 🎯 Busca la Pelota · Arcade Edition 🕹️19
+# 🎯 Busca la Pelota · Arcade Edition 🕹️
 
 ![Estado](https://img.shields.io/badge/Estado-Jugable-10b981?style=for-the-badge)
 ![Tecnologías](https://img.shields.io/badge/Stack-HTML5%20%7C%20CSS3%20%7C%20JavaScript-f59e0b?style=for-the-badge)
