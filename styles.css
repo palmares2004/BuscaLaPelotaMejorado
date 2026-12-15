@@ -1,0 +1,722 @@
+/* ==========================================================================
+   ESTILOS NATIVOS AUTOCONTENIDOS (100% FUNCIONALES INCLUSO SIN TAILWIND CDN)
+   ========================================================================== */
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+  font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: #090b10;
+  color: #e2e8f0;
+  overflow-x: hidden;
+  user-select: none;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 1rem 0.75rem;
+}
+
+@media (min-width: 640px) {
+  body {
+    padding: 1.25rem 1.5rem;
+  }
+}
+
+.font-arcade {
+  font-family: 'Chakra Petch', 'Courier New', monospace;
+}
+
+/* Control explícito de visibilidad con !important */
+.is-hidden {
+  display: none !important;
+}
+
+.screen-flex {
+  display: flex !important;
+  flex-direction: column;
+}
+
+.screen-block {
+  display: block !important;
+}
+
+/* Botones y controles siempre interactivos */
+button {
+  font-family: inherit;
+  pointer-events: auto;
+  position: relative;
+  z-index: 2;
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.52;
+  cursor: not-allowed !important;
+}
+
+/* Etiqueta discreta de atajo de teclado */
+.kbd-tag {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  font-family: 'Chakra Petch', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  border-radius: 4px;
+  background-color: rgba(2, 6, 23, 0.75);
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  color: inherit;
+  letter-spacing: 0.02em;
+}
+
+/* Patrón de retícula arcade sutil */
+.arcade-bg {
+  background-color: #090b10;
+  background-image:
+    linear-gradient(to right, #111622 1px, transparent 1px),
+    linear-gradient(to bottom, #111622 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Contenedor raíz */
+#app {
+  width: 100%;
+  max-width: 50rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   SISTEMA DE NOTIFICACIONES TOAST AUTO-DESCARTABLES (SIN BOTÓN CERRAR)
+   ========================================================================== */
+#toast-container {
+  position: fixed;
+  top: 0.9rem;
+  left: 50%;
+  transform: translateX(-50%);
+  width: calc(100% - 1.5rem);
+  max-width: 34rem;
+  z-index: 80;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+
+.arcade-toast {
+  position: relative;
+  overflow: hidden;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  border: 2px solid #334155;
+  background-color: #0f172a;
+  color: #f1f5f9;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  pointer-events: auto;
+  cursor: pointer;
+  animation: toastSlideIn 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.arcade-toast.toast-exit {
+  animation: toastSlideOut 0.22s ease-in forwards;
+}
+
+.arcade-toast.toast-reward {
+  background-color: #04221a;
+  border-color: #10b981;
+  color: #d1fae5;
+}
+
+.arcade-toast.toast-upgrade {
+  background-color: #1e0b36;
+  border-color: #a855f7;
+  color: #f3e8ff;
+}
+
+.arcade-toast.toast-warning {
+  background-color: #2b0b10;
+  border-color: #ef4444;
+  color: #fee2e2;
+}
+
+.toast-progress-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  width: 100%;
+  transform-origin: left center;
+  animation: toastProgress linear forwards;
+}
+
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes toastSlideOut {
+  from {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.97);
+  }
+}
+
+@keyframes toastProgress {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* Tarjetas principales de pantalla */
+.arcade-card {
+  background-color: #0f172a;
+  border: 2px solid #334155;
+  border-radius: 1rem;
+  padding: 1.5rem;
+}
+
+@media (min-width: 640px) {
+  .arcade-card {
+    padding: 2rem;
+  }
+}
+
+/* Botones de selección de modo en el menú */
+.mode-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1rem;
+  margin-top: 1.25rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .mode-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.mode-btn {
+  text-align: left;
+  padding: 1.25rem;
+  border-radius: 0.75rem;
+  border: 2px solid #334155;
+  background-color: #020617;
+  color: #e2e8f0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 0.75rem;
+  cursor: pointer;
+}
+
+.mode-btn:hover {
+  background-color: #0f172a;
+  transform: translateY(-2px);
+}
+
+.mode-btn-classic:hover {
+  border-color: #10b981;
+}
+
+.mode-btn-timed:hover {
+  border-color: #f59e0b;
+}
+
+/* Caja de récords personales */
+.records-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+  margin-bottom: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  .records-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.record-card {
+  background-color: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 0.75rem;
+  padding: 0.75rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+/* Reglas e ítems en menú */
+.rules-box {
+  background-color: #020617;
+  border: 2px solid #1e293b;
+  border-radius: 0.75rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.rules-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .rules-grid-2 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.rules-grid-items {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.65rem;
+}
+
+@media (min-width: 640px) {
+  .rules-grid-items {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .rules-grid-items {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.rule-item-card {
+  background-color: #0f172a;
+  border: 1px solid #1e293b;
+  border-radius: 0.625rem;
+  padding: 0.75rem;
+}
+
+/* HUD y métricas */
+.hud-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.625rem;
+  text-align: center;
+}
+
+.hud-metric-box {
+  background-color: #020617;
+  border: 1px solid #1e293b;
+  border-radius: 0.75rem;
+  padding: 0.625rem 0.35rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.hud-metric-box.urgent-pulse {
+  border-color: #ef4444;
+  background-color: #240d10;
+}
+
+/* Barra de estado y fase */
+.status-bar-box {
+  background-color: #0f172a;
+  border: 2px solid #1e293b;
+  border-radius: 0.75rem;
+  padding: 0.875rem 1rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+@media (min-width: 640px) {
+  .status-bar-box {
+    flex-direction: row;
+  }
+}
+
+/* Escenario principal arcade oscuro */
+.stage-area {
+  position: relative;
+  width: 100%;
+  height: 310px;
+  background-color: #0d111a;
+  border: 2px solid #263042;
+  border-radius: 18px;
+  overflow: hidden;
+}
+
+@media (min-width: 640px) {
+  .stage-area {
+    height: 350px;
+  }
+}
+
+/* Franja superior geométrica plana dentro del escenario */
+.stage-backdrop-band {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 62%;
+  background-color: #121826;
+  border-bottom: 2px solid #1e2738;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Superficie de mesa arcade sólida */
+.table-surface {
+  position: absolute;
+  bottom: 24px;
+  left: 3.5%;
+  right: 3.5%;
+  height: 14px;
+  background-color: #1e293b;
+  border: 2px solid #475569;
+  border-radius: 6px;
+  z-index: 5;
+  pointer-events: none;
+}
+
+/* Capa de vasos */
+#cups-layer {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+}
+
+/* Cada vaso se posiciona mediante left (%) calculado dinámicamente */
+.cup-slot {
+  position: absolute;
+  bottom: 37px;
+  transform: translateX(-50%);
+  transition-property: left;
+  transition-timing-function: cubic-bezier(0.25, 0.85, 0.3, 1);
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  z-index: 15;
+  pointer-events: auto;
+}
+
+.cup-slot.disabled {
+  cursor: default;
+}
+
+.cup-slot.discarded {
+  opacity: 0.24;
+  pointer-events: none;
+}
+
+/* Cuerpo del vaso con soporte para arcos de mezcla y levantamiento */
+.cup-body {
+  position: relative;
+  z-index: 20;
+  transition: transform 0.22s ease-out, opacity 0.2s ease;
+}
+
+.cup-slot:not(.disabled):not(.discarded):hover .cup-body {
+  transform: translateY(-6px);
+}
+
+.cup-slot.lifted .cup-body {
+  transform: translateY(-82px) !important;
+}
+
+.cup-slot.peek .cup-body {
+  transform: translateY(-56px) !important;
+}
+
+/* Efecto de rayos X del ítem Rastreador: vuelve translúcido el vaso inspeccionado */
+.cup-slot.xray .cup-body {
+  opacity: 0.26;
+}
+
+/* Resalte cuando el jugador está apuntando un vaso en Modo Inspección */
+.cup-slot.targeting:not(.disabled):not(.discarded) .cup-body {
+  outline: 2px dashed #34d399;
+  outline-offset: 4px;
+  border-radius: 10px;
+}
+
+/* Indicador numérico de posición (1..6) en fase de elección */
+.cup-key-badge {
+  position: absolute;
+  bottom: -21px;
+  padding: 1px 6px;
+  border-radius: 4px;
+  font-family: 'Chakra Petch', monospace;
+  font-size: 10px;
+  font-weight: 700;
+  background-color: #020617;
+  color: #94a3b8;
+  border: 1px solid #334155;
+  pointer-events: none;
+  z-index: 25;
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+
+.cup-slot:not(.disabled):not(.discarded) .cup-key-badge {
+  opacity: 1;
+}
+
+/* Pelota buena dorada de alto contraste */
+.ball-token {
+  position: absolute;
+  bottom: 4px;
+  width: 34px;
+  height: 34px;
+  border-radius: 9999px;
+  background-color: #f59e0b;
+  border: 3px solid #090b10;
+  outline: 2px solid #fbbf24;
+  z-index: 10;
+  opacity: 0;
+  transition: opacity 0.14s ease;
+  pointer-events: none;
+}
+
+/* Pelota falsa roja (trampa en rondas difíciles) */
+.ball-token.decoy-red {
+  background-color: #ef4444;
+  border: 3px solid #090b10;
+  outline: 2px solid #fca5a5;
+}
+
+.ball-token.visible {
+  opacity: 1;
+}
+
+/* Marcador discreto de pista */
+.cup-hint-tag {
+  position: absolute;
+  top: -24px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  z-index: 25;
+  pointer-events: none;
+}
+
+/* Barra inferior de inventario */
+.inventory-panel {
+  background-color: #0f172a;
+  border: 2px solid #1e293b;
+  border-radius: 1rem;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.inv-grid-3 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.625rem;
+}
+
+@media (min-width: 640px) {
+  .inv-grid-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.inv-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.625rem;
+}
+
+@media (min-width: 640px) {
+  .inv-grid-5 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 768px) {
+  .inv-grid-5 {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+/* Modales */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background-color: rgba(2, 6, 23, 0.85);
+}
+
+.modal-box {
+  background-color: #0f172a;
+  border: 2px solid #334155;
+  border-radius: 1rem;
+  width: 100%;
+  max-width: 35rem;
+  padding: 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+/* Pestañas de la tienda */
+.shop-tabs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.5rem;
+  background-color: #020617;
+  padding: 0.3rem;
+  border-radius: 0.75rem;
+  border: 1px solid #1e293b;
+}
+
+.shop-tab-btn {
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.55rem;
+  font-family: 'Chakra Petch', monospace;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  border: 1px solid transparent;
+  background-color: transparent;
+  color: #94a3b8;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+.shop-tab-btn.active-items {
+  background-color: #1e293b;
+  border-color: #f59e0b;
+  color: #fbbf24;
+}
+
+.shop-tab-btn.active-upgrades {
+  background-color: #24103d;
+  border-color: #a855f7;
+  color: #e9d5ff;
+}
+
+/* Paletas oscuras planas por dificultad (Verde, Amarillo, Naranja, Rojo) */
+.theme-green {
+  --accent-bg: #15803d;
+  --accent-soft: #0d2118;
+  --accent-border: #22c55e;
+  --accent-text: #86efac;
+  --cup-primary: #16a34a;
+  --cup-secondary: #15803d;
+  --cup-rim: #052e16;
+  --cup-band: #4ade80;
+}
+
+.theme-yellow {
+  --accent-bg: #b45309;
+  --accent-soft: #221a0c;
+  --accent-border: #eab308;
+  --accent-text: #fde047;
+  --cup-primary: #ca8a04;
+  --cup-secondary: #a16207;
+  --cup-rim: #422006;
+  --cup-band: #fde047;
+}
+
+.theme-orange {
+  --accent-bg: #c2410c;
+  --accent-soft: #24130b;
+  --accent-border: #f97316;
+  --accent-text: #fdba74;
+  --cup-primary: #ea580c;
+  --cup-secondary: #c2410c;
+  --cup-rim: #431407;
+  --cup-band: #fdba74;
+}
+
+.theme-red {
+  --accent-bg: #b91c1c;
+  --accent-soft: #240d10;
+  --accent-border: #ef4444;
+  --accent-text: #fca5a5;
+  --cup-primary: #dc2626;
+  --cup-secondary: #b91c1c;
+  --cup-rim: #450a0a;
+  --cup-band: #fca5a5;
+}
+
+.dynamic-header {
+  background-color: var(--accent-soft);
+  border: 2px solid var(--accent-border);
+  border-radius: 1rem;
+  padding: 1rem;
+  color: var(--accent-text);
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.dynamic-badge {
+  background-color: var(--accent-bg);
+  color: #f8fafc;
+}
+
+.dynamic-stage-border {
+  border-color: var(--accent-border);
+}
+
+.dynamic-status-accent {
+  border-left: 5px solid var(--accent-border);
+  }
+  
